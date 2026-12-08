@@ -1082,3 +1082,45 @@ form.enq{background:var(--white);border-radius:var(--r);padding:42px}
 .ab-portrait{margin:32px 0 0;width:min(100%,380px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--cream-2);position:relative}
 .ab-portrait img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:center 20%}
 @media (max-width:1020px){.ab-portrait{width:min(100%,340px)}}
+
+/* ===== phone / tablet polish ===== */
+a,button,summary,.tab,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* smooth page-to-page navigation (Chrome / Edge / Safari 18+): short cross-fade instead of a hard cut */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease-in both}
+::view-transition-new(root){animation:vt-in .38s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+/* browsers without view transitions: fade the new page in */
+@supports not (view-transition-name:none){body{animation:pg-in .4s ease-out both}@keyframes pg-in{from{opacity:0}}}
+
+/* touch screens have no real hover: tapping must not start the slide/shadow animation that
+   then gets cut off by the page change. Show the pressed state instantly instead. */
+@media (hover:none){
+  .btn:not(.btn--text):hover,.btn:not(.btn--text):focus-visible{padding:0 66px 0 26px;box-shadow:none}
+  .btn:not(.btn--text):hover i,.btn:not(.btn--text):focus-visible i{right:6px}
+  .btn--out:hover i,.btn--out:focus-visible i{right:4.5px}
+  .btn--red:hover{background:var(--red)}.btn--dark:hover{background:var(--ink)}
+  .btn--out:hover{background:transparent;color:var(--ink)}.btn--out:hover i{background:var(--ink)}
+  .btn:not(.btn--text):active{transform:scale(.97);transition-duration:.12s}
+  .btn--red:active{background:var(--red-d)}
+  .closer .btn--text:hover{transform:none}
+}
+
+/* hero on phones: crisp canvas (no scaling layer), tighter type */
+@media (max-width:1020px),(hover:none){
+  .hero-media{will-change:auto;inset:0}
+}
+@media (max-width:1020px){
+  .hero-foot>span:last-child{display:none}            /* the floating WhatsApp button sits here */
+  .hero-foot{justify-content:space-between}
+}
+@media (max-width:700px){
+  .nav-pill{gap:8px;padding-left:14px}
+  .nav-pill .brand{gap:8px;min-width:0}
+  .nav-pill .brand b{font-size:19px;white-space:nowrap}
+  .nav-cta{padding:11px 15px;font-size:14px}
+  .wa{width:50px;height:50px;right:14px;bottom:14px}.wa svg{width:25px;height:25px}
+}
+@media (max-width:700px){.hero-foot .scroll-cue{display:none}}

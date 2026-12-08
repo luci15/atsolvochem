@@ -106,6 +106,7 @@
 
   if (!hasGsap) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true }); // URL-bar show/hide must not re-measure the pinned/scrubbed sections
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -158,16 +159,18 @@
     if (canvas) molecules(canvas, hero);
 
     if (!reduce) {
+      // phones / tablets: no scaling of the canvas (resampling blurs it) and no blur filter (janky, smears the text)
+      var touchy = window.matchMedia('(max-width:1020px), (hover:none)').matches;
       var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
-      tl.from('.hero-media', { scale: 1.25, duration: 2.4, ease: 'power3.out' }, 0)
-        .from('.hero h1 .ln>span', { yPercent: 115, duration: 1.5, stagger: 0.12 }, 0.2)
+      if (!touchy) tl.from('.hero-media', { scale: 1.25, duration: 2.4, ease: 'power3.out' }, 0);
+      tl.from('.hero h1 .ln>span', { yPercent: 115, duration: 1.5, stagger: 0.12 }, 0.2)
         .from('.hero-line', { scaleX: 0, duration: 1.8 }, 0.4)
         .from('.hero-tag,.hero-side>*,.hero-foot>*', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.9);
 
-      // as the next section rises over the hero: push back, blur, darken
-      gsap.timeline({ scrollTrigger: { trigger: '.rise', start: 'top bottom', end: 'top top', scrub: true } })
-        .to('.hero-media', { scale: 1.18, yPercent: 9, ease: 'none' }, 0)
-        .to('.hero-in', { y: -90, opacity: 0, filter: 'blur(10px)', ease: 'none' }, 0)
+      // as the next section rises over the hero: push back, fade, darken
+      var ht = gsap.timeline({ scrollTrigger: { trigger: '.rise', start: 'top bottom', end: 'top top', scrub: true } });
+      if (!touchy) ht.to('.hero-media', { scale: 1.18, yPercent: 9, ease: 'none' }, 0);
+      ht.to('.hero-in', touchy ? { y: -50, opacity: 0, ease: 'none' } : { y: -90, opacity: 0, filter: 'blur(10px)', ease: 'none' }, 0)
         .to('.hero-line,.hero-tag,.hero-foot', { opacity: 0, ease: 'none' }, 0)
         .to('.hero-shade', { backgroundColor: 'rgba(13,12,10,.5)', ease: 'none' }, 0);
     }
@@ -433,9 +436,12 @@
   /* ---------- hero molecule field ---------- */
   function molecules(cv, host) {
     var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = 1, nodes = [], mx = -9999, my = -9999, t = 0, visible = true;
+    var lw = 0, lh = 0;
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // phones fire resize when the URL bar slides — ignore height-only changes so the field doesn't reshuffle
+      if (lw && cv.clientWidth === lw && Math.abs(cv.clientHeight - lh) < 140) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      w = cv.clientWidth; h = cv.clientHeight; lw = w; lh = h; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.round(Math.min(120, w * h / 15000));
       nodes = [];
       for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
