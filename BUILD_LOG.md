@@ -142,3 +142,4 @@ Placeholders until the client supplies real photos.
 - CTA: on touch screens the hover slide/shadow no longer triggers on tap (instant pressed state); added `@view-transition` cross-fade between pages (+ body fade fallback); tap highlight/delay removed.
 - Layout: nav fits one line at 360–390px; hero footer no longer sits under the WhatsApp button; WhatsApp button smaller on phones.
 - Audit: 10 pages × 360/390/768/820/1024 widths — no horizontal overflow.
+- package.py: tolerate OneDrive-locked deploy folder; zip rebuilt with phone/tablet fixes (68 files).

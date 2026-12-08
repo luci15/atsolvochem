@@ -47,12 +47,14 @@ top_files = [f for f in os.listdir(R) if f.endswith('.html')] + ['email1.php', '
 folders = ['css', 'js', 'images']
 
 if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
-os.makedirs(PUB)
+    shutil.rmtree(OUT, ignore_errors=True)   # OneDrive can lock folders; leftovers are overwritten below
+    if os.path.isdir(PUB):
+        print('note: old deploy folder not fully removed (locked) - delete deploy/ manually if stale files matter')
+os.makedirs(PUB, exist_ok=True)
 for f in top_files:
     shutil.copy2(os.path.join(R, f), os.path.join(PUB, f))
 for d in folders:
-    shutil.copytree(os.path.join(R, d), os.path.join(PUB, d), ignore=shutil.ignore_patterns('Thumbs.db', '*.map'))
+    shutil.copytree(os.path.join(R, d), os.path.join(PUB, d), ignore=shutil.ignore_patterns('Thumbs.db', '*.map'), dirs_exist_ok=True)
 open(os.path.join(PUB, '.htaccess'), 'w', encoding='utf-8', newline='\n').write(HTACCESS)
 
 # every local file referenced by the pages must be in the package
