@@ -134,3 +134,5 @@ Placeholders until the client supplies real photos.
 - 2026-10-25: About features: scrolling words replaced by an expanding list - sticky heading left; 7 numbered rows right; hovered/focused/tapped row fills dark from the bottom and opens its one-line description. Descriptions from brochure facts.
 
 - 2026-11-02: client edits: phone only +91 75206 62615 (WhatsApp too); address without Mulund Checknaka; product-page count pills hidden; photos for personal care / pharma / paints replaced with client images; About page portrait added (client photo); new 6th category Bulk Solvents & Chemicals (23 items, tanker/FCL/barrels) with its own page, Who-we-work-with entry and 580 total. Six cards on the products landing (3 per row).
+
+- 2026-12-08: Hostinger package. Added tools/package.py (rebuilds pages, copies live site only, writes clean Hostinger .htaccess with https redirect, checks every local reference, zips). Output: deploy/public_html/ + deploy/atsolvochem-hostinger.zip (68 files, 3.0 MB; deploy/ is git-ignored). Smoke-tested on a temp server: all pages 200. Pulled client edits first (371d315: 580 chemicals, Bulk category). Not uploaded and not pushed.
