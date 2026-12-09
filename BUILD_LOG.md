@@ -143,3 +143,6 @@ Placeholders until the client supplies real photos.
 - Layout: nav fits one line at 360–390px; hero footer no longer sits under the WhatsApp button; WhatsApp button smaller on phones.
 - Audit: 10 pages × 360/390/768/820/1024 widths — no horizontal overflow.
 - package.py: tolerate OneDrive-locked deploy folder; zip rebuilt with phone/tablet fixes (68 files).
+
+## 2026-12-09 — Email change
+- email1.php recipient -> atsolvochem4@gmail.com; Contact/footer/careers email shows sales.atsolvochem@gmail.com + atsolvochem4@gmail.com (MAIL2 in build.py). Local preview only; not pushed.

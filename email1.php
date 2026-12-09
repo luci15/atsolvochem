@@ -1,8 +1,8 @@
 <?php
 // Enquiry form handler for contact.html. Redirects back with ?sent=1 (ok) or ?sent=0 (failed).
 
-$to   = "prashantjagadale@gmail.com";
-$from = "sales@atsolvochem.com";
+$to   = "atsolvochem4@gmail.com";
+$from = "atsolvochem4@gmail.com";
 
 function clean($v, $max)
 {

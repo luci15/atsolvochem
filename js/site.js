@@ -81,7 +81,7 @@
     if (p.get('chem') && msg && !msg.value) msg.value = 'Please share price and availability for: ' + p.get('chem') + '\nGrade / quantity: ';
     var al = $('.alert');
     if (p.get('sent') === '1') { al.className = 'alert ok'; al.textContent = 'Thank you — your enquiry has been sent. We will get back to you shortly.'; }
-    else if (p.get('sent') === '0') { al.className = 'alert err'; al.textContent = 'We could not send your enquiry. Please try again or email sales.atsolvochem@gmail.com.'; }
+    else if (p.get('sent') === '0') { al.className = 'alert err'; al.textContent = 'We could not send your enquiry. Please try again or email atsolvochem4@gmail.com.'; }
   }
 
   // ways to buy: hover / focus / tap a panel to open it

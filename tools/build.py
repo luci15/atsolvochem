@@ -28,7 +28,7 @@ TOTAL = sum(len(v) for v in cats.values())
 
 MOB1 = '+91 75206 62615'   # the only phone number shown on the site
 WA = '917520662615'
-MAIL1, MAIL2 = 'sales.atsolvochem@gmail.com', 'atsolvochem@gmail.com'
+MAIL1, MAIL2 = 'sales.atsolvochem@gmail.com', 'atsolvochem4@gmail.com'
 ADDR = '412, 4th Floor, Jaydeep Emphasis, Plot No. A-9, MIDC, Wagle Ind. Estate, Thane (W) 400604'
 ARROW = '<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i>'
 WAICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.04 21.5a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.55.93.95-3.46-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.98 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.4-9.45 9.4M20.5 3.5A11.3 11.3 0 0 0 12.04.1C5.8.1.73 5.17.73 11.4c0 2 .52 3.94 1.52 5.66L.62 23.4l6.5-1.7a11.3 11.3 0 0 0 5.4 1.38h.01c6.24 0 11.3-5.07 11.3-11.3 0-3.02-1.18-5.86-3.33-8"/></svg>'
@@ -79,7 +79,7 @@ def page(fname, title, desc, body, og='images/industries/plant.jpg'):
 </main>
 <footer class="site-footer">
 <div class="wrap">
-<div class="ft-top"><div class="ft-lead"><p class="ft-eyebrow">Have a requirement?</p><a class="ft-mail" href="mailto:{MAIL1}">{MAIL1}<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></i></a></div>
+<div class="ft-top"><div class="ft-lead"><p class="ft-eyebrow">Have a requirement?</p><a class="ft-mail" href="mailto:{MAIL2}">{MAIL2}<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></i></a></div>
 <div class="ft-cta"><a class="btn btn--red" href="contact.html">Contact us {ARROW}</a><a class="ft-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
 <div class="ft-cols">
 <div class="foot-brand"><a class="brand" href="index.html"><img src="images/mark.png" alt="" width="38" height="34"><span><b>A T Solvochem</b><small>A Chemicals &amp; Solvents Hub</small></span></a><p>Importer, distributor and supplier of chemicals and solvents &mdash; for over two decades.</p><a class="ft-fb" href="https://www.facebook.com/AtSolvochem" target="_blank" rel="noopener">Facebook &nearr;</a></div>
